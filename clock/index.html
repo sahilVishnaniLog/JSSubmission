@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Clock & Alarm</title>
+    <link rel="stylesheet" href="./stylesheet/style.css" />
+  </head>
+  <body>
+    <h1>Digital Clock</h1>
+    <div id="clock">00:00:00</div>
+
+    <div class="container">
+      <h2>Set an Alarm</h2>
+      <input type="time" id="alarmTime" step="1" /> <!--HH:MM:SS-->
+      <button id="setAlarmButton">Set Alarm</button>
+      <button id="cancelAlarmButton">Remove Alarm</button>
+      <p id="alarmStatus"></p>
+    </div>
+
+    <script src="./scripts/script.js"></script>
+  </body>
+</html>

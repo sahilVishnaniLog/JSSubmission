@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Event Demonstrations</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>JS Browser Event Demo 🚀</h2>
+
+      <div
+        id="clicker"
+        class="interactive-element"
+        style="background-color: #dcedc8; border-color: #8bc34a"
+      >
+        Click or Double-Click Me
+      </div>
+
+      <div id="hoverBox" class="interactive-element">Hover Over Me</div>
+
+      <input
+        type="text"
+        id="keyInput"
+        placeholder="Type here for 'keydown' event..."
+      />
+
+      <form id="eventForm" style="margin-top: 15px">
+        <select id="colorSelect">
+          <option value="">-- Select an option for 'change' event --</option>
+          <option value="Red">Red</option>
+          <option value="Green">Green</option>
+          <option value="Blue">Blue</option>
+        </select>
+        <button
+          type="submit"
+          style="margin-top: 15px; background-color: #673ab7; color: white"
+        >
+          Trigger 'submit' event
+        </button>
+      </form>
+    </div>
+
+    <div id="eventLog">
+      <p>Event log will appear here...</p>
+    </div>
+
+    <script src="src/script.js"></script>
+  </body>
+</html>

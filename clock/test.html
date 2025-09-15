@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Clock & Alarm</title>
+    <style>
+      body {
+        background-color: #282c34;
+        color: #61dafb;
+        font-family: "Courier New", Courier, monospace;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        text-align: center;
+      }
+      #clock {
+        font-size: 5rem;
+        letter-spacing: 5px;
+        padding: 20px;
+        border: 3px solid #61dafb;
+        border-radius: 10px;
+        background-color: #20232a;
+      }
+      .alarm-container {
+        margin-top: 30px;
+        font-size: 1.5rem;
+      }
+      input,
+      button {
+        font-size: 1.2rem;
+        padding: 8px;
+        margin: 5px;
+        border-radius: 5px;
+        border: 1px solid #61dafb;
+        background-color: #282c34;
+        color: white;
+      }
+      button:hover {
+        background-color: #61dafb;
+        color: #282c34;
+        cursor: pointer;
+      }
+      #alarmStatus {
+        margin-top: 15px;
+        font-size: 1.2rem;
+        color: #ffffff;
+        height: 25px; /* Reserve space to prevent layout shift */
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Digital Clock</h1>
+    <div id="clock">00:00:00</div>
+
+    <div class="alarm-container">
+      <h2>Set an Alarm</h2>
+      <input type="time" id="alarmTime" step="1" />
+      <button id="setAlarmBtn">Set Alarm</button>
+      <button id="clearAlarmBtn">Clear Alarm</button>
+      <p id="alarmStatus"></p>
+    </div>
+
+    <script>
+      // --- PART 1: DIGITAL CLOCK using setInterval ---
+
+      const clockElement = document.getElementById("clock");
+
+      // Function to update the clock time
+      function updateClock() {
+        const now = new Date();
+        // Pad single-digit numbers with a leading zero
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        const seconds = String(now.getSeconds()).padStart(2, "0");
+
+        clockElement.textContent = `${hours}:${minutes}:${seconds}`;
+      }
+
+      // Call updateClock every second (1000 milliseconds)
+      setInterval(updateClock, 1000);
+
+      // Call it once immediately to show the time without a 1-second delay
+      updateClock();
+
+      // --- PART 2: ALARM functionality using setTimeout ---
+
+      const alarmTimeInput = document.getElementById("alarmTime");
+      const setAlarmBtn = document.getElementById("setAlarmBtn");
+      const clearAlarmBtn = document.getElementById("clearAlarmBtn");
+      const alarmStatus = document.getElementById("alarmStatus");
+
+      let alarmTimeoutId = null; // Variable to store the setTimeout ID
+
+      // Function to set the alarm
+      setAlarmBtn.addEventListener("click", () => {
+        const alarmTime = alarmTimeInput.value;
+
+        if (!alarmTime) {
+          alert("Please set a valid time for the alarm.");
+          return;
+        }
+
+        // Clear any previously set alarm
+        if (alarmTimeoutId) {
+          clearTimeout(alarmTimeoutId);
+        }
+
+        const now = new Date();
+        const alarmDate = new Date();
+
+        // Split the "HH:MM:SS" string and set it to today's date object
+        const [hours, minutes, seconds] = alarmTime.split(":");
+        alarmDate.setHours(hours);
+        alarmDate.setMinutes(minutes);
+        alarmDate.setSeconds(seconds);
+        alarmDate.setMilliseconds(0);
+
+        // Calculate the time difference in milliseconds
+        let timeUntilAlarm = alarmDate.getTime() - now.getTime();
+
+        // If the calculated time is negative, it means the time has already passed for today.
+        // So, set the alarm for the next day.
+        if (timeUntilAlarm < 0) {
+          timeUntilAlarm += 24 * 60 * 60 * 1000; // Add 24 hours in milliseconds
+        }
+
+        alarmStatus.textContent = `Alarm set for ${alarmTime}`;
+        console.log(`Alarm will go off in ${timeUntilAlarm / 1000} seconds.`);
+
+        // Set a timeout to trigger the alarm
+        alarmTimeoutId = setTimeout(() => {
+          alert(`ALARM! It's ${alarmTime}!`);
+          console.log(`ALARM! It's ${alarmTime}!`);
+          alarmStatus.textContent = "Alarm Cleared.";
+        }, timeUntilAlarm);
+      });
+
+      // Function to clear the alarm
+      clearAlarmBtn.addEventListener("click", () => {
+        if (alarmTimeoutId) {
+          clearTimeout(alarmTimeoutId);
+          alarmTimeoutId = null;
+          alarmStatus.textContent = "Alarm Cleared.";
+          alarmTimeInput.value = ""; // Reset input field
+          console.log("Alarm cleared by user.");
+        } else {
+          alarmStatus.textContent = "No alarm is set.";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: #282c34;
+  color: #9f3c1b;
+  font-family: "Courier New", Courier, monospace;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100vh;
+}
+#clock {
+  font-size: 4rem;
+  letter-spacing: 0.3rem;
+  padding: 1.25rem;
+  border: 0.2rem solid #9f3c1b;
+  border-radius: 0.625rem;
+  background-color: #20232a;
+}
+.container {
+  margin-top: 1.875rem;
+  font-size: 1.5rem;
+}
+input,
+button {
+  font-size: 1.2rem;
+  padding: 0.5rem;
+  margin: 0.3125rem;
+  border-radius: 0.3125rem;
+  border: 0.1rem solid #9f3c1b;
+  background-color: #282c34;
+  color: white;
+}
+button:hover {
+  background-color: #9f3c1b;
+  color: #282c34;
+  cursor: pointer;
+}
+#alarmStatus {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  color: #ffffff;
+  height: 25/16 rem;
+  font-weight: bold;
+}
